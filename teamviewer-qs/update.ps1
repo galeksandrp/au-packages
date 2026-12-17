@@ -27,6 +27,8 @@ function global:au_GetLatest {
         }catch{
         }
 	    if (!$version) {$version = (Get-Item $filename).VersionInfo.ProductVersionRaw}
+        # Chocolatey rejects a push of a version that is not normalized (400 Bad Request), so 15.85.3.0 must be 15.85.3
+        if ($version.Revision -eq 0) {$version = [version]$version.ToString(3)}
         $versions[$version.major, $version.minor -join '.'] = @{URL32 = "$_"; Version = "$version"}
     }
 
